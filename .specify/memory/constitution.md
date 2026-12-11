@@ -1,27 +1,29 @@
 <!--
 Sync Impact Report
 ==================
-Version change: template (unversioned) → 1.0.0
-Bump rationale: Initial ratification. The template placeholders are replaced with the
-project's first complete constitution.
+Version change: 1.0.0 → 1.1.0
+Bump rationale: MINOR — adds a sixth principle requiring the `frontend-design` skill for
+all frontend UI and visual-design work. This materially expands the project's design
+governance without redefining existing principles.
+
+Previous version:
+- template (unversioned) → 1.0.0 — initial ratification.
 
 Modified principles:
-- Template principle 1 → I. Deterministic Domain & Recurrence Logic
-- Template principle 2 → II. Local-First, Single-User Privacy by Default
-- Template principle 3 → III. Data Safety & Atomic Persistence
-- Template principle 4 → IV. Clear API Boundary & Thin Client
-- Template principle 5 → V. Simplicity, YAGNI & Verified Changes
+- None. Principles I–V remain unchanged.
+
+Added principles:
+- VI. Skill-Guided, Distinctive Frontend Design.
 
 Added sections:
-- Technical Constraints
-- Development Workflow
-- Git & Commit Policy
+- Frontend Design Workflow under Technical Constraints
+- Frontend design documentation requirement under Development Workflow
 
 Removed sections:
 - None
 
 Follow-up TODOs:
-- None. RATIFICATION_DATE and LAST_AMENDED_DATE are both 2026-11-04.
+- None. RATIFICATION_DATE remains 2026-11-04; LAST_AMENDED_DATE is 2026-11-05.
 -->
 
 # due-track Constitution
@@ -86,6 +88,25 @@ that satisfies the active specification.
 Rationale: The project is focused; predictable quality gates and minimal dependency
 surface area matter more than speculative scalability.
 
+### VI. Skill-Guided, Distinctive Frontend Design
+
+Every frontend UI or visual-design change MUST begin by loading and following the
+`frontend-design` skill. This includes new pages, layouts, components, typography,
+color, spacing, responsive behavior, motion, empty/loading/error states, and interaction
+states. Design decisions MUST be deliberate and specific to due-track's subject matter
+rather than template defaults, while remaining within the product specification, the
+active implementation plan, and this constitution.
+
+The skill is guidance, not authority: the feature specification, approved plan, and this
+constitution take precedence. All frontend work MUST still satisfy the Keyboard-First UX,
+WCAG 2.1 AA contrast, reduced-motion, 200% zoom, and light/dark theme requirements.
+Interface copy, layout, and interaction behavior MUST preserve the existing ledger-like
+visual language unless the specification explicitly calls for a new visual direction.
+
+Rationale: A deadline tracker is a daily-use tool whose clarity and calm depend on
+coherent visual decisions. Skill-guided design prevents generic, inconsistent UI work
+while preserving the project's established identity and accessibility promises.
+
 ## Technical Constraints
 
 - **Backend Stack:** Python managed via `uv`, FastAPI under `/api`, and SQLite with
@@ -97,6 +118,10 @@ surface area matter more than speculative scalability.
   upon completion.
 - **Keyboard-First UX:** Interactive web views MUST remain keyboard-operable with visible
   focus states and quick-entry shortcuts.
+- **Frontend Design Workflow:** Load and follow the `frontend-design` skill before any
+  frontend UI or visual-design work. The active feature plan MUST record the resulting
+  layout, typography, color-token, responsive, and interaction-state decisions before
+  implementation.
 - **Public Contracts:** The `/api` HTTP schema and SQLite schema change only with a
   documented migration or a MAJOR/MINOR amendment.
 
@@ -109,6 +134,9 @@ surface area matter more than speculative scalability.
   (`tsc -b && vite build`).
 - Add or update unit tests for every domain or API behavior change; bug fixes MUST
   include a regression test covering the exact date/recurrence edge case.
+- Frontend changes MUST document their design direction — layout, typography, color
+  tokens, responsive behavior, empty/loading/error states, and keyboard/focus states —
+  in the active feature plan, and MUST verify the `frontend-design` skill was loaded.
 - Review every change for timezone safety, SQLite transaction safety, and strict
   adherence to the `/api` boundary.
 
@@ -134,4 +162,4 @@ clarify wording without changing meaning.
 Every `/speckit.plan`, `/speckit.tasks`, and `/speckit.analyze` review MUST verify
 compliance with these principles; deviations require explicit justification.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-04 | **Last Amended**: 2026-11-04
+**Version**: 1.1.0 | **Ratified**: 2026-11-04 | **Last Amended**: 2026-11-05
