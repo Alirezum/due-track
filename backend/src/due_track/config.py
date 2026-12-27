@@ -96,7 +96,7 @@ class Settings:
             timezone=_validated_timezone(env.get("DUE_TRACK_TIMEZONE") or _read_host_timezone()),
             currency=_validated_currency(env.get("DUE_TRACK_CURRENCY", "USD")),
             host=env.get("DUE_TRACK_HOST", "127.0.0.1"),
-            port=_validated_port(env.get("DUE_TRACK_PORT", "8000")),
+            port=_validated_port(env.get("DUE_TRACK_PORT", "8351")),
             now_override=_parse_now_override(env.get("DUE_TRACK_NOW_OVERRIDE")),
         )
 

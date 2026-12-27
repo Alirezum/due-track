@@ -61,7 +61,7 @@ Start the API:
 
 ```bash
 cd backend
-uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8000
+uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8351
 ```
 
 Start the frontend in a second terminal:
@@ -71,7 +71,7 @@ cd frontend
 npm run dev
 ```
 
-The Vite dev server proxies `/api` to `http://127.0.0.1:8000`. The browser only talks to the Vite
+The Vite dev server proxies `/api` to `http://127.0.0.1:8351`. The browser only talks to the Vite
 origin in development.
 
 ## Run in production style
@@ -86,7 +86,7 @@ uv run python -m due_track.main
 
 `due_track.main` starts Uvicorn on `DUE_TRACK_HOST`/`DUE_TRACK_PORT` and serves the built
 `frontend/dist` assets, including client-side routes. `/api` remains authoritative: unknown API
-paths return JSON 404 responses rather than the SPA shell. Open `http://127.0.0.1:8000`.
+paths return JSON 404 responses rather than the SPA shell. Open `http://127.0.0.1:8351`.
 
 ## Configuration
 
@@ -96,7 +96,7 @@ paths return JSON 404 responses rather than the SPA shell. Open `http://127.0.0.
 | `DUE_TRACK_TIMEZONE` | Host local timezone | IANA timezone for date-only end-of-day conversion, buckets, and recurrence calendar math. |
 | `DUE_TRACK_CURRENCY` | `USD` | ISO 4217 code used only for display formatting. No conversion. |
 | `DUE_TRACK_HOST` | `127.0.0.1` | Bind address. Keep it on loopback. |
-| `DUE_TRACK_PORT` | `8000` | Server port. |
+| `DUE_TRACK_PORT` | `8351` | Server port. |
 | `DUE_TRACK_NOW_OVERRIDE` | unset | Optional fixed ISO-8601 instant for demos and tests. |
 
 The database applies `PRAGMA foreign_keys = ON` and `PRAGMA journal_mode = WAL` on every

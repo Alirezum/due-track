@@ -39,7 +39,7 @@ Create `backend/.env` or export these variables before starting the API:
 | `DUE_TRACK_TIMEZONE` | Host local timezone | IANA timezone for date-only end-of-day conversion, buckets, and recurrence calendar math. All conversion happens in `api/time.py`; set an explicit value for reproducible behavior. |
 | `DUE_TRACK_CURRENCY` | `USD` | ISO 4217 code used only for display formatting. No conversion is performed. |
 | `DUE_TRACK_HOST` | `127.0.0.1` | Bind address. Do not expose to a network. |
-| `DUE_TRACK_PORT` | `8000` | API port. |
+| `DUE_TRACK_PORT` | `8351` | API port. |
 | `DUE_TRACK_NOW_OVERRIDE` | unset | Optional fixed ISO-8601 instant for local demos/tests. Unset in normal use. |
 
 The database applies `PRAGMA foreign_keys = ON` and `PRAGMA journal_mode = WAL` on every
@@ -64,7 +64,7 @@ Terminal 1 — API:
 ```bash
 cd backend
 uv run python -m due_track.db.migrate
-uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8000
+uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8351
 ```
 
 Terminal 2 — SPA:
@@ -75,7 +75,7 @@ npm run dev
 ```
 
 Open the URL printed by Vite (typically `http://127.0.0.1:5173`). The Vite dev server proxies `/api`
-to `http://127.0.0.1:8000`. The browser only talks to the Vite origin in development.
+to `http://127.0.0.1:8351`. The browser only talks to the Vite origin in development.
 
 ## Production-Style Run
 
@@ -88,7 +88,7 @@ uv run python -m due_track.main
 ```
 
 `due_track.main` starts Uvicorn on the configured host/port and serves the built `frontend/dist`
-assets, while `/api` remains the authoritative API. Open `http://127.0.0.1:8000`.
+assets, while `/api` remains the authoritative API. Open `http://127.0.0.1:8351`.
 
 ## Quality Gates
 
@@ -234,7 +234,7 @@ The FastAPI app mounts every route under `/api`; there are no non-API business e
   `recurrence_anchor_day`; verify the value is preserved after completion and after manual due-date
   edits.
 - **Undo returns 409**: only the latest completion of an existing, non-deleted item can be undone.
-- **Vite requests 404**: confirm the dev proxy maps `/api` to `http://127.0.0.1:8000` and the API is
+- **Vite requests 404**: confirm the dev proxy maps `/api` to `http://127.0.0.1:8351` and the API is
   running on that port.
 - **Frontend build fails on types**: run `npx tsc -b --pretty false` in `frontend/` for the first
   concrete error; the build must stay in TypeScript strict mode.

@@ -22,7 +22,7 @@ Implementation details live in [plan.md](./plan.md), [data-model.md](./data-mode
 cd backend
 uv sync
 uv run python -m due_track.db.migrate
-uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8000
+uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8351
 ```
 
 For deterministic boundary checks, start with a fixed clock instead:
@@ -30,10 +30,10 @@ For deterministic boundary checks, start with a fixed clock instead:
 ```bash
 cd backend
 DUE_TRACK_NOW_OVERRIDE=2026-11-05T12:00:00Z \
-  uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8000
+  uv run uvicorn due_track.api.app:app --reload --host 127.0.0.1 --port 8351
 ```
 
-The API is available at `http://127.0.0.1:8000/api`.
+The API is available at `http://127.0.0.1:8351/api`.
 
 ### Frontend
 
@@ -55,26 +55,26 @@ cd ../backend
 uv run python -m due_track.main
 ```
 
-Then open `http://127.0.0.1:8000`.
+Then open `http://127.0.0.1:8351`.
 
 ## API Checks
 
 Seed a mixed ledger with the fixed clock above:
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/api/items \
+curl -s -X POST http://127.0.0.1:8351/api/items \
   -H 'content-type: application/json' \
   -d '{"title":"Overdue bill","due":{"kind":"datetime","at":"2026-11-05T06:00:00-05:00"},"category":"Bills","priority":"high","amount_cents":12000}'
 
-curl -s -X POST http://127.0.0.1:8000/api/items \
+curl -s -X POST http://127.0.0.1:8351/api/items \
   -H 'content-type: application/json' \
   -d '{"title":"Due now","due":{"kind":"datetime","at":"2026-11-05T12:00:00Z"},"priority":"medium"}'
 
-curl -s -X POST http://127.0.0.1:8000/api/items \
+curl -s -X POST http://127.0.0.1:8351/api/items \
   -H 'content-type: application/json' \
   -d '{"title":"Rent","due":{"kind":"date","date":"2026-11-06"},"category":"Bills","priority":"critical","amount_cents":120000,"recurrence_freq":"monthly"}'
 
-curl -s -X POST http://127.0.0.1:8000/api/items \
+curl -s -X POST http://127.0.0.1:8351/api/items \
   -H 'content-type: application/json' \
   -d '{"title":"Tax return","due":{"kind":"date","date":"2026-11-13"},"category":"Taxes","priority":"critical"}'
 ```
@@ -82,7 +82,7 @@ curl -s -X POST http://127.0.0.1:8000/api/items \
 Check the upcoming-only items projection:
 
 ```bash
-curl -s 'http://127.0.0.1:8000/api/items?scope=upcoming'
+curl -s 'http://127.0.0.1:8351/api/items?scope=upcoming'
 ```
 
 Expected:
@@ -98,7 +98,7 @@ Expected:
 Check the upcoming-only timeline projection:
 
 ```bash
-curl -s 'http://127.0.0.1:8000/api/timeline?scope=upcoming'
+curl -s 'http://127.0.0.1:8351/api/timeline?scope=upcoming'
 ```
 
 Expected:
@@ -111,8 +111,8 @@ Expected:
 Confirm the default and the revealed projection are unchanged from pre-003:
 
 ```bash
-curl -s 'http://127.0.0.1:8000/api/items' | jq '.buckets.overdue | length'
-curl -s 'http://127.0.0.1:8000/api/timeline' | jq '([.entries[] | select(.urgency == "overdue")] | length), .overdue_count'
+curl -s 'http://127.0.0.1:8351/api/items' | jq '.buckets.overdue | length'
+curl -s 'http://127.0.0.1:8351/api/timeline' | jq '([.entries[] | select(.urgency == "overdue")] | length), .overdue_count'
 ```
 
 Expected: the default items response includes the overdue bucket; the default timeline includes
@@ -121,8 +121,8 @@ the overdue entry and `overdue_count` equals the number of overdue entries.
 Check validation:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' 'http://127.0.0.1:8000/api/items?scope=someday'
-curl -s -o /dev/null -w '%{http_code}\n' 'http://127.0.0.1:8000/api/timeline?scope=someday'
+curl -s -o /dev/null -w '%{http_code}\n' 'http://127.0.0.1:8351/api/items?scope=someday'
+curl -s -o /dev/null -w '%{http_code}\n' 'http://127.0.0.1:8351/api/timeline?scope=someday'
 ```
 
 Expected: both return `422`.

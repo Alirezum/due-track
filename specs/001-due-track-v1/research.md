@@ -334,7 +334,7 @@ allows invalid persisted combinations).
 Support dark mode via a `class`-based theme toggle persisted in `localStorage`, defaulting to the
 system preference. Use TanStack Query for server state, with query keys for item lists (including
 filter state) and history. Use React Router for the dashboard and history views. Configure the Vite
-dev server to proxy `/api` to `http://127.0.0.1:8000`. In production, FastAPI serves the built
+dev server to proxy `/api` to `http://127.0.0.1:8351`. In production, FastAPI serves the built
 `frontend/dist` files while keeping `/api` routes authoritative.
 
 Keyboard-first behavior: `N` opens quick-add, `/` focuses search, `J`/`K` move the active item,

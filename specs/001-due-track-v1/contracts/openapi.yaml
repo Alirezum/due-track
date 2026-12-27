@@ -26,11 +26,11 @@ info:
     update to the 1.2.0 schema because `TimelineResponse` gains one required field.
     No path or existing field is removed or retyped, and no data migration is
     involved.
-  termsOfService: http://127.0.0.1:8000/
+  termsOfService: http://127.0.0.1:8351/
   contact:
     name: due-track
 servers:
-  - url: http://127.0.0.1:8000
+  - url: http://127.0.0.1:8351
     description: Local development and production server
 security: []
 tags:

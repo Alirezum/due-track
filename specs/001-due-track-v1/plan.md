@@ -15,7 +15,7 @@ Build a local-first, single-user deadline and obligation tracker as a two-part m
   schemas at the API boundary.
 - `frontend/` — React 19 + Vite + TypeScript strict mode; Tailwind CSS with `shadcn/ui` primitives;
   dark mode; keyboard-first interactions; TanStack Query against `/api`; Vite proxy to
-  `http://127.0.0.1:8000`.
+  `http://127.0.0.1:8351`.
 
 Persistence uses exactly two core tables: `due_items` for active/completed one-time items and
 `completion_logs` for immutable completion audit records. Completion logs carry a

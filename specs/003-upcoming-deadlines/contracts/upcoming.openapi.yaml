@@ -24,11 +24,11 @@ info:
     The feature introduces no persisted fields, no migration, and no changes to completion,
     undo, deletion, history, recurrence, or amount storage. The reveal state is session-only
     client state and therefore has no API parameter.
-  termsOfService: http://127.0.0.1:8000/
+  termsOfService: http://127.0.0.1:8351/
   contact:
     name: due-track
 servers:
-  - url: http://127.0.0.1:8000
+  - url: http://127.0.0.1:8351
     description: Local development and production server
 security: []
 tags:
